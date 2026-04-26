@@ -12,3 +12,5 @@ target/
 # optional (if you have DB dumps)
 db/*.sql
 db/*.db
+!db/ddl.sql
+!db/dml.sql
