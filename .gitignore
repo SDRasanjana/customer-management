@@ -1,0 +1,14 @@
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+build/
+dist/
+target/
+
+*.log
+.env
+
+# optional (if you have DB dumps)
+db/*.sql
+db/*.db
