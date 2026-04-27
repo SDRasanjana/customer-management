@@ -42,9 +42,9 @@ function App() {
 
     const familyOptions = useMemo(() => customers.filter((c) => c.id !== form.id), [customers, form.id]);
 
-    const loadCustomers = async (searchText) => {
+    const loadCustomers = async (searchText, pageOverride = page) => {
         try {
-            const response = await fetchCustomers(page, size, searchText ?? search);
+            const response = await fetchCustomers(pageOverride, size, searchText ?? search);
             setCustomers(response.data.content || []);
             setTotalPages(response.data.totalPages || 0);
         } catch (err) {
@@ -202,7 +202,7 @@ function App() {
     const onSearch = async (event) => {
         event.preventDefault();
         setPage(0);
-        await loadCustomers(search);
+        await loadCustomers(search, 0);
     };
 
     return (
